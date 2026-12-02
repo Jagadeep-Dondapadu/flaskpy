@@ -28,3 +28,13 @@ jobs:
       - name: Run Unit Tests
         run: |
           python -m unittest discover -s tests -v
+          
+      - name: Build Verification
+        run: |
+          python -c "
+          from app import app
+          client = app.test_client()
+          assert client.get('/').status_code == 200
+          assert client.get('/about').status_code == 200
+          print('Build verification successful!')
+          "
